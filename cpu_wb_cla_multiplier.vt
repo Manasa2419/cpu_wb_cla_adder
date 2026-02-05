@@ -1,0 +1,29 @@
+module cpu_wb_cla_multiplier_tb();
+ parameter MULTICAND_WID = 32;
+ parameter MULTIPLIER_WID = 32;
+
+ reg [MULTICAND_WID-1:0] multicand; 
+ reg [MULTIPLIER_WID-1:0]multiplier; 
+ 
+  wire [(MULTICAND_WID+MULTIPLIER_WID-1):0]product; 
+  cpu_wb_cla_multiplier mul1(/*AUTOINST*/
+     // // Outputs
+      .product (product[(MULTICAND_WID+MULTIPLIER_WID-1):0]),
+     // // Inputs
+      .multicand (multicand[MULTICAND_WID-1:0]),
+     .multiplier (multiplier[MULTIPLIER_WID-1:0]));
+
+ //initial begin
+ // multicand = 16'd0;
+ // multiplier = 8'd0;
+ // end 
+// fpga4student.com FPGA projects, Verilog projects, VHDL projects  integer i;
+ initial begin
+  multicand = 100;
+  multiplier = 2;
+  #10 multicand = 150;
+  multiplier = 3;
+  #10 multicand = 340;
+  multiplier = 34;
+ end
+endmodule
